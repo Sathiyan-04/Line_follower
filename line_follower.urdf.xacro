@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Visual/TF description. Gazebo uses models/line_follower/model.sdf for simulation. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="line_follower">
+  <material name="blue"><color rgba="0.05 0.25 0.8 1"/></material>
+  <material name="black"><color rgba="0.05 0.05 0.05 1"/></material>
+  <!-- A massless root avoids the KDL root-inertia warning in robot_state_publisher. -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0.09"/></joint>
+  <link name="base_link"><visual><geometry><box size="0.42 0.30 0.12"/></geometry><material name="blue"/></visual><collision><geometry><box size="0.42 0.30 0.12"/></geometry></collision><inertial><mass value="3.0"/><origin xyz="0 0 0"/><inertia ixx="0.03" iyy="0.05" izz="0.06" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <link name="left_wheel_link"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.075" length="0.04"/></geometry><material name="black"/></visual></link>
+  <joint name="left_wheel_joint" type="continuous"><parent link="base_link"/><child link="left_wheel_link"/><origin xyz="0 0.17 -0.015" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+  <link name="right_wheel_link"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.075" length="0.04"/></geometry><material name="black"/></visual></link>
+  <joint name="right_wheel_joint" type="continuous"><parent link="base_link"/><child link="right_wheel_link"/><origin xyz="0 -0.17 -0.015" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+  <link name="caster_link"><visual><geometry><sphere radius="0.04"/></geometry><material name="black"/></visual></link>
+  <joint name="caster_joint" type="fixed"><parent link="base_link"/><child link="caster_link"/><origin xyz="-0.16 0 -0.045"/></joint>
+  <link name="camera_link"><visual><geometry><box size="0.07 0.10 0.05"/></geometry><material name="black"/></visual></link>
+  <joint name="camera_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.19 0 0.08" rpy="0 -0.95 0"/></joint>
+  <link name="laser_link"/><joint name="laser_joint" type="fixed"><parent link="base_link"/><child link="laser_link"/><origin xyz="0.08 0 0.08"/></joint>
+</robot>
